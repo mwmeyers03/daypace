@@ -1,4 +1,4 @@
-const cacheName='daypace-static-v1'
+const cacheName='daypace-static-v2'
 const files=['./','./index.html','./style.css','./pace.js','./app.js','./sun.svg','./hills.svg','./inter.woff2','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 const urls=files.map(f=>new URL(f,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(files)).then(()=>self.skipWaiting())))
