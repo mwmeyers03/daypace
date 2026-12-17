@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 390" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x2=".7" y2="1"><stop stop-color="#113f36"/><stop offset=".54" stop-color="#1b5548"/><stop offset="1" stop-color="#80ad86"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#ffcf85" stop-opacity=".28"/><stop offset="1" stop-color="#ffc262" stop-opacity="0"/></radialGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffdb89"/><stop offset="1" stop-color="#ff9955"/></linearGradient>
+<path id="tree" d="M0 1l-1-8 -7 1 4-9 -3 2 4-9 -2 1 5-16 5 16 -2-1 4 9 -3-2 4 9 -7-1 -1 8Z"/>
+<path id="birds" d="M0 0q5-3 9 3 2-6 9-6" fill="none" stroke="#f2efbc" stroke-width="1.7" stroke-linecap="round"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H620V390H0Z"/>
+<circle cx="471" cy="213" r="194" fill="url(#light)"/>
+<circle cx="471" cy="213" r="66" fill="url(#sun)"/>
+<g fill="#fff9ce" opacity=".82"><circle cx="422" cy="73" r="1.3"/><circle cx="312" cy="192" r="1.5"/><circle cx="585" cy="76" r="1.3"/><circle cx="518" cy="102" r="1"/><circle cx="347" cy="156" r="1"/><circle cx="449" cy="126" r="1.2"/></g>
+<use href="#birds" x="382" y="133"/><use href="#birds" transform="translate(364 122) scale(.67)"/><use href="#birds" transform="translate(404 111) scale(.85)"/>
+<path fill="#99bc87" d="M0 330Q120 306 238 298C326 289 368 211 449 218Q496 224 553 192Q598 164 620 178V390H0"/>
+<path fill="#70a97e" d="M0 302Q131 248 287 278T508 256Q568 228 620 235V390H0"/>
+<path fill="#40816b" d="M0 273C141 265 227 232 360 281S549 286 620 261V390H0"/>
+<g fill="#285f4d"><use href="#tree" transform="translate(569 277) scale(.79)"/><use href="#tree" transform="translate(586 273) scale(1.15)"/><use href="#tree" transform="translate(599 267) scale(.7)"/><use href="#tree" transform="translate(551 284) scale(.52)"/><path d="M0 326Q186 374 320 326T620 259V390H0"/></g>
+<path fill="#104338" d="M0 263Q97 267 208 310T418 341Q499 338 620 318V390H0"/>
+<path fill="#0d372f" d="M0 342Q75 328 151 349T277 390H0"/><g fill="#0d372f"><use href="#tree" transform="translate(54 346) scale(1.75)"/><use href="#tree" transform="translate(76 352) scale(1.1)"/><use href="#tree" transform="translate(108 354) scale(.8)"/><use href="#tree" transform="translate(27 345) scale(.95)"/></g>
+<path fill="#e5be80" d="M363 295C405 301 481 295 485 308S291 344 410 390H309C262 332 484 321 474 308S386 302 363 295"/>
+</svg>

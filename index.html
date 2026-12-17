@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16473e"><meta name="description" content="Check a price against today's spending room and see what it means for the rest of the week.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Daypace · Weekly spending</title>
+<link rel="icon" href="sun.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap between"><div class="brand"><img src="sun.svg" width="37" height="37" alt="">Daypace</div><div class="navtools">
+<button id="history"><i data-icon="history"></i>History</button>
+<button id="settings" aria-label="Weekly plan"><i data-icon="settings"></i><span>Weekly plan</span></button>
+<button id="more" aria-label="Data and help"><i data-icon="more"></i></button>
+</div></nav></header>
+<main class="wrap">
+<div id="warn" role="alert" hidden></div>
+<div id="preview" class="between"><span><b>Try it out</b><span class="intro"> · You're viewing a sample week.</span></span><button id="setup">Set my budget <i data-icon="arrow"></i></button></div>
+<div class="top">
+<section class="landscape">
+<div class="date" id="date"></div>
+<h1 id="balance">$0</h1><div class="label" id="label">Left for today</div>
+<p id="carry"></p>
+</section>
+<section class="card spend">
+<div class="between"><h2>Check a price</h2><button id="clear" class="small" hidden>Clear</button></div>
+<form id="entry">
+<label class="money"><span>$</span><input id="price" name="amount" type="text" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="0.00" aria-label="Price in dollars"></label>
+<div id="picks" class="picks"></div>
+<input class="field" id="note" type="text" maxlength="60" placeholder="What’s it for? (optional)" aria-label="Description" autocomplete="off">
+<div id="effect" aria-live="polite">Type a price to see the impact before you spend.</div>
+<div class="actions"><button type="submit" id="log" class="primary"><i data-icon="plus"></i>Log purchase</button><button type="button" id="hold" class="secondary" title="Protect this amount for later this week"><i data-icon="bookmark"></i>Set aside</button></div>
+</form></section>
+</div>
+<div class="bottom">
+<section class="card breakdown">
+<div class="between"><h2>This week</h2><span class="muted" id="dates"></span></div>
+<div class="stats"><div>Spent<strong id="spent"></strong></div><div>Set aside<strong id="reserved"></strong></div><div>Remaining<strong id="free"></strong></div></div>
+<div class="meter"><div id="usedBar"></div><div id="heldBar"></div></div>
+<div class="between faint"><span id="limit"></span><span>Resets Monday</span></div>
+<div class="between chartTitle"><h3>Daily pace</h3><button class="small" id="about"><i data-icon="help"></i>How it works</button></div>
+<div id="bars"></div>
+<div class="legend"><span>Spent</span><span>Left today</span><span>Planned</span></div>
+</section>
+<section class="card activity"><div class="between"><h2>This week’s log</h2><button id="backdate" class="small"><i data-icon="plus"></i>Add earlier</button></div>
+<div id="items"></div></section>
+</div>
+<footer class="between"><span><i data-icon="device"></i><span id="persist">Stored in this browser</span></span><button class="small" id="backup">Backup &amp; help</button></footer>
+</main>
+<dialog id="plan"><form id="planForm"><div class="between"><h2 id="planTitle">Your weekly plan</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<p>Choose what you want to spend on everyday extras each Monday through Sunday. Leave bills and savings out.</p>
+<label>Weekly amount in USD<input id="amount" class="field" inputmode="decimal" maxlength="12" placeholder="Enter amount" required></label>
+<label id="alreadyLabel">Already spent this week, including today<input id="already" class="field" inputmode="decimal" maxlength="12" placeholder="0.00"></label>
+<div id="todayWrap"><label>How much of that was today?<input id="todayAmount" class="field" inputmode="decimal" maxlength="12" placeholder="0.00"></label></div>
+<label>Saturday and Sunday<select id="weight" class="field"><option value="2">Same as weekdays</option><option value="3">50% more each day</option><option value="4">Twice as much each day</option></select></label>
+<p id="planInfo"></p><span class="err" role="alert"></span>
+<button id="savePlan" class="primary wide" type="submit">Save weekly plan</button></form></dialog>
+<dialog id="edit"><form id="editForm"><div class="between"><h2 id="editTitle">Edit purchase</h2><button class="close" type="button" aria-label="Close">×</button></div>
+<label>Amount in USD<input class="field" id="editPrice" inputmode="decimal" maxlength="12" required></label>
+<label>Description<input class="field" id="editNote" maxlength="60"></label>
+<label>Date<input class="field" type="date" id="editDay" required></label>
+<p id="editInfo"></p><span class="err" role="alert"></span>
+<div class="actions"><button id="remove" type="button" class="secondary">Delete</button><button class="primary" type="submit">Save</button></div></form></dialog>
+<dialog id="archive"><div class="between"><h2>Spending history</h2><button class="close" aria-label="Close">×</button></div><p>Weeks start on Monday. Unused set-asides expire at the end of the week.</p><div id="past"></div></dialog>
+<dialog id="info"><div class="between"><h2>Using Daypace</h2><button class="close" aria-label="Close">×</button></div>
+<p><b>Check first.</b> Type a price to preview a purchase. Nothing is recorded until you log it or set it aside. Recent purchases become shortcuts. Tap a log entry to edit it.</p>
+<p><b>Save room for plans.</b> Set aside money for a meal or an upcoming expense. It stays out of the daily split. Tap Paid when you spend it or release it by deleting the entry. Set-asides expire on Monday.</p>
+<p><b>Get a fresh number each day.</b> Daypace splits your weekly amount after prior spending and set-asides across today and future days. It subtracts today’s purchases from today’s share. Remaining days assume you spend that share. Leftovers and overspending roll into tomorrow’s calculation. You can give Saturday and Sunday extra weight.</p>
+<p><b>Make it a daily shortcut.</b> On your phone, use Add to Home Screen in your browser menu. Each browser or installed copy may have its own data. This tool tracks only the amounts you enter.</p>
+<h3>Local data</h3>
+<p>Your entries use this browser’s storage on this site. No bank link, tracking or cloud sync. Clearing site data can erase your log. Keep a backup before switching devices. The backup is an unencrypted JSON file.</p>
+<div class="actions"><button id="saveData" class="primary">Save backup</button><button id="restore" class="secondary">Restore file</button></div><input type="file" accept=".json,application/json" id="upload" hidden><span class="err" role="alert"></span>
+</dialog>
+<dialog id="confirm"><h2>Restore this backup?</h2><p id="confirmText"></p><div class="actions"><button class="close secondary">Cancel</button><button class="primary" id="replace">Restore</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button id="undo">Undo</button></div>
+<script src="pace.js"></script><script src="app.js"></script>
+</body></html>
