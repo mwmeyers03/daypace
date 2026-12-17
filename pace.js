@@ -37,6 +37,7 @@ const Pace = (() => {
     return {start,i,held,days,week,spent,today,left,cap,room,forecast}
   }
   function valid(o,date){
+    if(o?.ignored!==undefined&&(!Array.isArray(o.ignored)||o.ignored.length>100000||o.ignored.some(v=>typeof v!=='string'||!/^(bank|csv)_[a-f0-9]{32}$/.test(v))))return false
     if(!o||o.version!==1||![2,3,4].includes(o.weight)||!Number.isInteger(o.budget)||o.budget<1||o.budget>99999999||!Array.isArray(o.entries)||o.entries.length>100000)return false
     const ids=new Set()
     for(const e of o.entries){

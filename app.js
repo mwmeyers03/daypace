@@ -1,6 +1,7 @@
 'use strict'
 const $=id=>document.getElementById(id),{dateKey,shift,monday,index,cents,compute,valid,sum}=Pace
 const paths={
+ bank:'M2 8l10-5 10 5v2H2zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',
  history:'M3 11a9 9 0 1 1 2 7M3 4v7h7m2-4v5l3 2',
  settings:'M3 6h4m4 0h10M3 12h11m4 0h3M3 18h6m4 0h8M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M13 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  more:'M5 12h.1M12 12h.1M19 12h.1',arrow:'M4 12h16m-6-6 6 6-6 6',plus:'M5 12h14M12 5v14',
@@ -130,7 +131,7 @@ function item(e,archive=false){
  b.innerHTML='<span class="tile">'+icon(kind)+'</span><span class="desc"></span><strong>'+dollar(e.cents)+'</strong>'
  const desc=b.querySelector('.desc'),small=document.createElement('small')
  desc.textContent=e.name||(e.held?'Set aside':'Purchase')
- small.textContent=(e.held?(monday(e.day)===view.start?'Set aside · ':'Expired · '):e.fromHold?'Paid from set-aside · ':'')+(e.day===now?'Today':stamp(e.day))
+ small.textContent=(e.held?(monday(e.day)===view.start?'Set aside · ':'Expired · '):e.fromHold?'Paid from set-aside · ':e.id.startsWith('bank_')?'Synced · ':e.id.startsWith('csv_')?'Imported · ':'')+(e.day===now?'Today':stamp(e.day))
  desc.append(small);b.onclick=()=>{if(archive)$('archive').close();openEdit(e)}
  el.append(b)
  if(e.held&&monday(e.day)===view.start&&!archive){
@@ -172,7 +173,7 @@ $('planForm').onsubmit=e=>{
  const entries=demo?[]:state.entries
  if(demo&&today)entries.push(row('Opening spend today',today,now))
  if(demo&&already>today)entries.push(row('Opening spend earlier',already-today,shift(now,-1)))
- if(commit({version:1,budget,weight:+$('weight').value,entries},demo?'Weekly plan started':'Weekly plan updated',true)){
+ if(commit({version:1,budget,weight:+$('weight').value,entries,ignored:demo?[]:state.ignored||[]},demo?'Weekly plan started':'Weekly plan updated',true)){
    $('plan').close();clear()
  }else error('plan','Unable to save. Check your browser’s storage settings.')
 }
@@ -191,10 +192,15 @@ $('editForm').onsubmit=e=>{
  const v=cents($('editPrice').value),day=$('editDay').value
  if(!v||day>now||!day)return error('edit','Check the amount and date.')
  const updated=row($('editNote').value.trim(),v,day,editing?.held||false)
+ if(editing)updated.id=editing.id
  if(editing?.fromHold)updated.fromHold=true
  if(commit({...state,entries:[updated,...state.entries.filter(x=>x.id!==editing?.id)]},editing?'Entry updated':'Purchase added'))$('edit').close()
 }
-$('remove').onclick=()=>{if(editing&&commit({...state,entries:state.entries.filter(x=>x.id!==editing.id)},editing.held?'Set-aside released':'Entry removed'))$('edit').close()}
+$('remove').onclick=()=>{
+ if(!editing)return
+ const ignored=state.ignored||[]
+ if(commit({...state,entries:state.entries.filter(x=>x.id!==editing.id),ignored:/^(bank|csv)_/.test(editing.id)?[...ignored,editing.id]:ignored},editing.held?'Set-aside released':'Entry removed'))$('edit').close()
+}
 $('history').onclick=()=>{
  const root=$('past');root.replaceChildren()
  const groups=new Map()
@@ -223,7 +229,7 @@ $('upload').onchange=async e=>{
    if(f.size>20e6)throw Error()
    const s=JSON.parse(await f.text())
    if(!valid(s,now))throw Error()
-   restored={version:1,weight:s.weight,budget:s.budget,entries:s.entries.map(({id,name,day,cents,held,fromHold})=>({id,name,day,cents,held,fromHold}))}
+   restored={version:1,weight:s.weight,budget:s.budget,ignored:s.ignored||[],entries:s.entries.map(({id,name,day,cents,held,fromHold})=>({id,name,day,cents,held,fromHold}))}
    text('confirmText','Replace this browser’s plan and log with '+s.entries.length+' entries and a '+dollar(s.budget)+' weekly amount? Save a backup first if you want to keep your current entries.')
    $('info').close();openModal('confirm')
  }catch{error('info','Could not read a valid Daypace backup. Your log is unchanged.')}

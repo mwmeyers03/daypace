@@ -109,3 +109,17 @@ dialog .wide{width:100%}
 @media(max-width:770px){.landscape{background-image:linear-gradient(90deg,#123d3555 0%,#143d3355 53%,transparent 74%),url(hills.svg)}#carry{margin-top:7px;max-width:64%}#effect{min-height:56px}h1{margin-top:10px}}
 @media(max-width:350px){.date{font-size:12px}h1{font-size:39px}.label{font-size:14px}#carry{font-size:11px}.day b{font-size:9px}.stats strong{font-size:14px}}
 
+#bankStatus{padding:5px 12px 5px 15px;background:#e3efe2;color:#214e40;border-radius:12px;font-size:13px;margin-bottom:14px}
+#bankStatus button{font-size:12px}
+#autoPanel{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}
+#autoPanel a,#bankDialog a{color:#1c604c;font-size:13px;font-weight:580}
+#csvList,.scrollRows{max-height:32vh;overflow:auto}
+#csvList label,.check{display:flex;align-items:center;gap:9px;cursor:pointer;margin:0;padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#csvList label b{margin-left:auto;white-space:nowrap}
+#csvList label small{display:block;color:#597266;font-weight:400;margin-top:3px}
+#csvList input,.check input{accent-color:#16473e;width:18px;height:18px;flex:none}
+#bankDialog .actions{flex-wrap:wrap}
+#bankDialog button{white-space:normal}
+#bankDialog label.check{font-weight:470;line-height:1.55}
+@media(max-width:770px){#bank span{display:none}#bank svg{color:#296f58}}
+@media(max-width:415px){.navtools button{padding:8px 7px}#history{font-size:0;gap:0}.navtools svg{width:19px;height:19px}}
